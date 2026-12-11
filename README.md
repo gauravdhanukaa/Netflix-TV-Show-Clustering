@@ -21,6 +21,60 @@ The completed Colab notebook compares K-Means and Ward hierarchical clustering, 
 3. **Hierarchical clustering**: draw a 40-show Ward dendrogram, cut the sample tree, cluster all shows, and cross-tabulate both methods.
 4. **Recommendation**: rerun K-Means without the country feature and summarize catalogue implications and limitations.
 
+## Steps Performed
+
+### 1. Prepare the TV-show data
+
+1. Load `netflix_titles.csv` with pandas.
+2. Keep only rows where `type == "TV Show"` and reset the index.
+3. Extract the number of seasons from `duration` as a float.
+4. Map `rating` to the maturity levels `0` through `3` using the pinned level dictionary.
+5. Drop TV shows with no age rating and reset the index.
+6. Calculate `n_genres` from the comma-separated `listed_in` values.
+7. Calculate `n_countries` from `country`; a missing country counts as one country.
+8. Run 4-group K-Means on the unscaled five-column table and print its centres and sizes.
+9. Standardize seasons, release year, maturity, genre count, and country count with `StandardScaler`.
+10. Store the standardized values in `X` for Tasks 2 through 4.
+
+### 2. Cluster with K-Means
+
+1. Run K-Means on `X` for `k = 1` through `k = 8`.
+2. Round the eight inertia values and plot the elbow curve.
+3. Choose `k = 4` and defend the choice using the curve.
+4. Fit `KMeans(n_clusters=4, n_init=10, random_state=42)` on `X`.
+5. Renumber groups by decreasing size with `by_size`, where group `0` is largest.
+6. Calculate the original-unit profile of each group:
+   seasons, release year, maturity, genre count, and country count.
+7. Use the `"Kids' TV"` tag only after clustering to calculate a percentage for each group.
+8. Name each group from its numerical profile and tag share.
+9. Print `results_2` with the elbow values, chosen `k`, sizes, profiles, and tag percentages.
+
+### 3. Compare with hierarchical clustering
+
+1. Select 40 TV shows with `shows.sample(40, random_state=42)`.
+2. Use their corresponding rows of `X` for the sample.
+3. Build a Ward linkage tree with `method="ward"`.
+4. Draw and inspect the dendrogram.
+5. Record the height of the final join.
+6. Cut the sample tree into four groups with `fcluster(..., criterion="maxclust")`.
+7. Reorder the sample cut sizes from largest to smallest.
+8. Fit `AgglomerativeClustering(n_clusters=4, linkage="ward")` on all TV shows.
+9. Renumber Ward groups by decreasing size with `by_size`.
+10. Cross-tabulate K-Means groups as rows and Ward groups as columns.
+11. Print `results_3` and compare one strong-agreement area with one disagreement area.
+
+### 4. Recommend for the catalogue team
+
+1. Remove `n_countries` from the feature table.
+2. Scale the remaining seasons, release year, maturity, and genre-count columns with `StandardScaler`.
+3. Fit K-Means with `n_clusters=4`, `n_init=10`, and `random_state=42`.
+4. Renumber and record group sizes by decreasing size.
+5. Compare those sizes with the original five-feature K-Means sizes.
+6. State where the four groups could help catalogue planning.
+7. Explain the catalogue and behavior information the groups cannot provide.
+8. Describe whether the groups are sharp or fuzzy using the elbow and cross-table disagreement.
+9. Print `results_4`.
+
 ## Selected Results
 
 - TV shows kept: **2,408**
