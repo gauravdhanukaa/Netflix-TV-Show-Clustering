@@ -1,5 +1,10 @@
 # Netflix TV Show Clustering
+## Highlight
+End-to-end unsupervised learning project on the public Netflix catalogue. Five standardized features (seasons, release year, maturity level, genre-tag count, country count) feed K-Means (elbow curve, k = 4) and Ward hierarchical clustering, compared by cross-tabulation. A final run without the country feature tests cluster stability, with cluster sizes staying close (about 1,594 / 593 / 162 / 59 versus 1,586 / 596 / 160 / 66 with it).
 
+Tools: Python, pandas, NumPy, scikit-learn, SciPy, Matplotlib, Jupyter.
+
+## Introduction
 An end-to-end clustering project that groups 2,408 TV shows from the Netflix public catalogue snapshot using five numerical features:
 
 - Number of seasons
